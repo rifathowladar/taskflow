@@ -1,8 +1,6 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
 
-const attendanceSchema = require('./attenModel');
-
 let registerSchema = new Schema({
     name: {
         type: String,
@@ -15,12 +13,7 @@ let registerSchema = new Schema({
     password: {
         type: String,
         required: true
-    },
-    roll: {
-        type: Number,
-        required: true
-    },
-    attendance: [attendanceSchema]
+    }
 });
 
 module.exports = mongoose.model("User", registerSchema);
